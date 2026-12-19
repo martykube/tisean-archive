@@ -8,8 +8,10 @@
 #   docker build -t tisean:authors-2015 docker/tisean-2015
 
 FROM debian/eol:jessie@sha256:81cc60273fcd009665b917085e8edb4a44af01130e42a9349545bcaaf05236a2 AS build
-# jessie's Release files are past their Valid-Until date in the archive.
-RUN echo 'deb http://archive.debian.org/debian jessie main' > /etc/apt/sources.list \
+# The image's libraries come from jessie's security updates, so those are
+# needed too. Release files are past their Valid-Until date in the archive.
+RUN printf '%s\n' 'deb http://archive.debian.org/debian jessie main' \
+      'deb http://archive.debian.org/debian-security jessie/updates main' > /etc/apt/sources.list \
  && apt-get -o Acquire::Check-Valid-Until=false update \
  && apt-get install -y gcc gfortran make libc6-dev \
  && rm -rf /var/lib/apt/lists/*

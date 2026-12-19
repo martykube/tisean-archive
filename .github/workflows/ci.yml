@@ -115,7 +115,9 @@ jobs:
             name: tisean-3.0.1-2009
             date: "2009-03-08"
             title: 3.0.1 with the 2009 false_nearest patch
-            tests: d2_henon fnn_lorenz_delay5
+            # the reference outputs are the maintained version's, which changed
+            # false_nearest again later, so only d2 is compared here
+            tests: d2_henon
           - dir: tisean-2015
             image: tisean:authors-2015
             name: tisean-authors-2015
