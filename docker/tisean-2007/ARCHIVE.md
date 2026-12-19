@@ -41,13 +41,14 @@ Which build to use depends on when the work was done:
 
 | Work done | Use |
 |---|---|
-| March 2007 to April 2015 | this 2007 build of 3.0.1 |
+| March 2007 to April 2015 | this 2007 build of 3.0.1; for `false_nearest` after March 2009, also with the authors' patch |
 | April 2015 to August 2026 | the 2007 build, or the authors' last changes (tag `authors-2015`); try both and compare |
 | From August 2026, when the maintained version began its fixes | the maintained TISEAN, at the commit closest to the date |
 
-Until April 2015 the only published version was 3.0.1: the authors' fixes
-from those years were first published together, in one commit, in April
-2015. After that, the website still offered 3.0.1 while the repository had
+Until April 2015 the published version was 3.0.1, plus one patch: in March
+2009 the authors posted a fix for `false_nearest` on the TISEAN website,
+which changes its output for single-column data. Their other fixes from
+those years were first published together, in one commit, in April 2015. After that, the website still offered 3.0.1 while the repository had
 the fixes, so for work from 2015 to 2026 either is possible. Matching a
 result there is a judgment call, and comparing the two builds is the honest
 way to make it.

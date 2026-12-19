@@ -31,8 +31,11 @@ This repository is an archive. It is not an official TISEAN release.
 
 | Version | Source in this repository | Runnable build |
 |---|---|---|
+| 0.9 (1999) to 2.1, and 3.0.0 (February 2007): earlier releases, still on the TISEAN website or the Internet Archive, some with the authors' own binaries | planned | planned |
 | 3.0.1, March 2007: the authors' last release | tag `upstream-3.0.1` | compiled with the compilers of 2007 (gcc 4.1, g77 3.4), statically linked: [download](#run-the-2007-build) |
+| 3.0.1 with the authors' `false_nearest` patch, March 2009 | planned | planned |
 | The authors' fixes through July 2015 | tag `authors-2015` | planned |
+| hctsa's copy of TISEAN, 2013 to 2026 | planned | planned |
 | Later versions of the maintained repository | planned | planned |
 
 Every build is compiled with the tools of its time, kept as a release with fingerprints of every file, and rebuilt and run by continuous integration, so that when a way of running old programs stops working, it shows here first.
@@ -52,10 +55,11 @@ These are the 2007 programs, bugs included, kept just as they were used.
 
 ## Which version did a paper use?
 
-A paper usually gives a year, not a version. Between March 2007 and April 2015 there was only 3.0.1; the authors' fixes from those years arrived in one commit in April 2015, followed by their later fixes through July 2015.
+A paper usually gives a year, not a version. Between March 2007 and April 2015 the release was 3.0.1, with one published fix: a patch for `false_nearest` (March 2009, on the TISEAN website) that changes its output for single-column data. The authors' other fixes from those years arrived together in one commit in April 2015, followed by their later fixes through July 2015.
 
-- Computed before 2015: 3.0.1.
+- Computed between 2007 and 2015: 3.0.1, with or without the 2009 `false_nearest` patch.
 - Computed in 2015 or later: 3.0.1 or a later version; run both and compare.
+- Computed with [hctsa](https://github.com/benfulcher/hctsa), which carried its own copy of TISEAN: that copy (an archive build is planned).
 - [CHANGELOG.md](https://github.com/DynamicsAndNeuralSystems/tisean/blob/main/CHANGELOG.md) in the maintained repository lists every later change and whether it changes the output.
 
 To get the source as of a date: `git checkout $(git rev-list -1 --before=2015-06-01 main)`.
