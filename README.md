@@ -31,7 +31,8 @@ This repository is an archive. It is not an official TISEAN release.
 
 | Version | Source in this repository | Runnable build |
 |---|---|---|
-| 0.9 (1999) to 2.1, and 3.0.0 (February 2007): earlier releases, still on the TISEAN website or the Internet Archive, some with the authors' own binaries | planned | planned |
+| 0.9 (1999) to 2.1 (2000): earlier releases. 2.1 is still on the TISEAN website, with the authors' own programs; its license asks for the authors' written consent before redistributing, so it is not copied here | no | no |
+| 3.0.0, February 2007: the same programs as 3.0.1 (3.0.1 changed only the version number, the build scripts and the documentation) | as 3.0.1 | as 3.0.1 |
 | 3.0.1, March 2007: the authors' last release | tag `upstream-3.0.1` | compiled with the compilers of 2007 (gcc 4.1, g77 3.4), statically linked: [download](#run-the-2007-build) |
 | 3.0.1 with the authors' `false_nearest` patch, March 2009 | planned | planned |
 | The authors' fixes through July 2015 | tag `authors-2015` | planned |

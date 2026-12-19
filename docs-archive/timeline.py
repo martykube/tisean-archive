@@ -75,7 +75,7 @@ if not SIMPLE:
 ax.text(1998.6, -1.55, "Work done in ... use", color=INK, fontsize=10.5, fontweight="bold", va="bottom")
 bands = [  # start, end, label, fill, text color, status
     (1999.0, 2000.85, "0.9-2.0:\nname only", "#efefef", INK2),
-    (2000.9, 2007.12, "2.1 (authors' binaries survive)\nbuild planned", PALE, INK),
+    (2000.9, 2007.12, "2.1: on the TISEAN website\n(copies need the authors' consent)", "#efefef", INK2),
     (2007.16, 2015.25, "3.0.1, 2007 build: available now\n(from Mar 2009, false_nearest also with the patch)", BLUE, SURF),
     (2015.32, 2026.55, "3.0.1 or the authors' 2015 fixes: try both\n(hctsa users: hctsa's copy, planned)", LIGHT, INK),
     (2026.62, 2027.4, "main-\ntained", PALE, INK),
@@ -84,7 +84,7 @@ for s, e, lab, fill, tc in bands:
     ax.add_patch(FancyBboxPatch((s, -2.95), e - s, 1.15, boxstyle="round,pad=0,rounding_size=0.08",
                                 fc=fill, ec=SURF, lw=2, zorder=2))
     ax.text((s + e) / 2, -2.375, lab, ha="center", va="center", color=tc, fontsize=8.4, linespacing=1.15, zorder=3)
-ax.text(1998.6, -3.35, "Dark blue: a build you can download today. Light blue: kept, build planned. Grey: known only by name.",
+ax.text(1998.6, -3.35, "Dark blue: a build you can download today. Light blue: build planned. Grey: not kept here.",
         color=INK2, fontsize=8.2, va="top")
 
 ax.set_title("TISEAN, 1999 to today: which version did a paper use?", loc="left", color=INK, fontsize=13,
