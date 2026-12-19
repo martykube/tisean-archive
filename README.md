@@ -55,13 +55,11 @@ These are the 2007 programs, bugs included, kept just as they were used.
 
 ## Which version did a paper use?
 
-A paper usually gives a year, not a version. Between March 2007 and April 2015 the release was 3.0.1, with one published fix: a patch for `false_nearest` (March 2009, on the TISEAN website) that changes its output for single-column data. The authors' other fixes from those years arrived together in one commit in April 2015, followed by their later fixes through July 2015.
+A paper usually gives a year, not a version. Find the year:
 
-- Computed between 2007 and 2015: 3.0.1, with or without the 2009 `false_nearest` patch.
-- Computed in 2015 or later: 3.0.1 or a later version; run both and compare.
-- Computed with [hctsa](https://github.com/benfulcher/hctsa), which carried its own copy of TISEAN: that copy (an archive build is planned).
-- [CHANGELOG.md](https://github.com/DynamicsAndNeuralSystems/tisean/blob/main/CHANGELOG.md) in the maintained repository lists every later change and whether it changes the output.
+![TISEAN timeline: which build to use for work done in each period](docs-archive/timeline-simple.svg)
 
+If the paper used [hctsa](https://github.com/benfulcher/hctsa), it ran hctsa's own copy of TISEAN (an archive build of it is planned).
 To get the source as of a date: `git checkout $(git rev-list -1 --before=2015-06-01 main)`.
 
 ## Same code as the original
