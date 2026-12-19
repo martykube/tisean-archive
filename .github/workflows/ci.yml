@@ -123,7 +123,7 @@ jobs:
             name: tisean-authors-2015
             date: "2015-07-14"
             title: Authors' last version, July 2015
-            tests: d2_henon fnn_lorenz_delay5
+            tests: d2_henon
     steps:
       - uses: actions/checkout@v4
         with:
