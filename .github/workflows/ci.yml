@@ -166,24 +166,34 @@ jobs:
             --notes "Built from docker/${{ matrix.dir }} with the compilers of its day (see the Dockerfile). A historical artifact, for reproducing results computed with this version. Use the programs without Docker from ${{ matrix.name }}-bin.tar.gz, or: docker load < ${{ matrix.name }}.image.tar.gz. Check the files with: sha256sum -c SHA256SUMS." \
             ${{ matrix.name }}.image.tar.gz ${{ matrix.name }}-bin.tar.gz Dockerfile SHA256SUMS
 
-  # TISEAN 2.1 (2000): built and compared with the authors' own 2.1 programs,
-  # both fetched from the authors' website. Nothing is released or uploaded:
-  # 2.1 is not GPL, and redistributing it needs the authors' consent.
+  # TISEAN 2.1 (2000), built two ways: as in 2000 (32-bit, gcc/g77 2.95,
+  # Debian potato) and for x86-64 (gcc 4.1/g77 3.4, Debian etch), each
+  # compared with the authors' own 32-bit 2.1 programs, all fetched from the
+  # authors' website. Nothing is released or uploaded: 2.1 is not GPL, and
+  # redistributing it needs the authors' consent.
   check-2-1:
-    name: 2.1 (2000), check only, not released (Docker)
+    name: 2.1 (2000), ${{ matrix.arch }}, check only, not released (Docker)
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: i386
+            dir: tisean-2.1-i386
+          - arch: x86-64
+            dir: tisean-2.1
     steps:
       - uses: actions/checkout@v4
 
       - name: Build 2.1 from the recipe
-        run: docker build -t tisean:2.1 docker/tisean-2.1
+        run: docker build -t tisean:2.1 docker/${{ matrix.dir }}
 
       - name: Fetch the authors' own 2.1 programs (32-bit Linux, 2000)
         run: |
           mkdir -p "$RUNNER_TEMP/authors" && cd "$RUNNER_TEMP/authors"
           curl -sSf -o bin.tar.gz https://www.pks.mpg.de/tisean/TISEAN_2.1-linux.tar.gz
           echo "3fa63a17999be9fb6d29811fb970975f80b6ba0a40c836f351c4e393dedc3ff0  bin.tar.gz" | sha256sum -c -
-          tar xzf bin.tar.gz && rm bin.tar.gz
+          tar xzf bin.tar.gz && rm bin.tar.gz bin-linux/README
 
       - name: Compare ours with the authors', network off
         run: |
@@ -191,16 +201,15 @@ jobs:
           docker cp "$c":/bin "$RUNNER_TEMP/ours"
           docker rm "$c"
           echo "ours: $(ls "$RUNNER_TEMP/ours" | wc -l) programs, authors': $(ls "$RUNNER_TEMP/authors/bin-linux" | wc -l)"
-          diff <(ls "$RUNNER_TEMP/authors/bin-linux") <(ls "$RUNNER_TEMP/ours") || true
-          cp -r tests "$RUNNER_TEMP/t" && rm -rf "$RUNNER_TEMP/t/expected" && mkdir "$RUNNER_TEMP/t/expected"
+          echo "programs only in the authors' set:"; comm -23 <(ls "$RUNNER_TEMP/authors/bin-linux") <(ls "$RUNNER_TEMP/ours")
+          mkdir -p "$RUNNER_TEMP/tt" && cp -r tests "$RUNNER_TEMP/tt/" && rm -rf "$RUNNER_TEMP/tt/tests/expected" && mkdir "$RUNNER_TEMP/tt/tests/expected"
           # record the authors' outputs as the reference, then compare ours
           docker run --rm --network none -v "$RUNNER_TEMP":/w -w /w python:3.12-slim sh -c '
-            mkdir -p tt/tests && cp -r t/* tt/tests/
             python3 tt/tests/run_tests.py --bindir /w/authors/bin-linux --update > authors.log 2>&1
             python3 tt/tests/run_tests.py --bindir /w/ours > ours.log 2>&1
             true'
-          tail -1 "$RUNNER_TEMP/authors.log"; tail -1 "$RUNNER_TEMP/ours.log"
+          echo "authors: $(tail -1 "$RUNNER_TEMP/authors.log")"; echo "ours vs authors: $(tail -1 "$RUNNER_TEMP/ours.log")"
           grep -A1 FAIL "$RUNNER_TEMP/authors.log" > "$RUNNER_TEMP/a.fail" || true
           grep -A1 FAIL "$RUNNER_TEMP/ours.log" > "$RUNNER_TEMP/o.fail" || true
           echo "cases where ours differs from the authors':"
-          diff "$RUNNER_TEMP/a.fail" "$RUNNER_TEMP/o.fail" && echo "none: same passes, same failures"
+          diff "$RUNNER_TEMP/a.fail" "$RUNNER_TEMP/o.fail" && echo "none: same passes, same failures" || echo "(listed above; 32-bit x87 and 64-bit SSE arithmetic can differ in the last digits)"

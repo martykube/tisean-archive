@@ -24,8 +24,9 @@ RUN echo 'deb http://archive.debian.org/debian etch main' > /etc/apt/sources.lis
  && apt-get install -y gcc g77 make libc6-dev \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=fetch /TISEAN_2.1.tar.gz /src/
-RUN cd /src && tar xzf TISEAN_2.1.tar.gz && cd TISEAN_2.1 \
- && CC=gcc FC=g77 CFLAGS='-O2 -static' FFLAGS=-O LDFLAGS=-static ./configure --prefix=/opt/tisean \
+# 2.1 installs the programs straight into its prefix, so the prefix is bin/
+RUN mkdir -p /opt/tisean/bin && cd /src && tar xzf TISEAN_2.1.tar.gz && cd TISEAN_2.1 \
+ && CC=gcc FC=g77 CFLAGS='-O2 -static' FFLAGS=-O LDFLAGS=-static ./configure --prefix=/opt/tisean/bin \
  && mkdir -p /opt/tisean/bin \
  && (make -k || true) && (make -k install || true) \
  && ls /opt/tisean/bin | wc -l > /opt/tisean/program-count
