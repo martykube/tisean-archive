@@ -82,11 +82,6 @@ tar xzf TISEAN_3.0.1.tar.gz && mv Tisean_3.0.1 orig             # or from the we
 cd orig && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum
 ```
 
-## Citing
-
-Cite R. Hegger, H. Kantz and T. Schreiber, Chaos **9**, 413 (1999), [doi:10.1063/1.166424](https://doi.org/10.1063/1.166424), and, for the surrogate data programs, T. Schreiber and A. Schmitz, *Surrogate time series*, Physica D **142**, 346 (2000), [doi:10.1016/S0167-2789(00)00043-9](https://doi.org/10.1016/S0167-2789(00)00043-9).
-To make a result reproducible, also name the build you used, for example "TISEAN 3.0.1, 2007 build, release `tisean-3.0.1-2007-3f93f9f240d2` of github.com/martykube/tisean-archive".
-
 ## License
 
 TISEAN is licensed under the GNU General Public License, version 2 or later (see [COPYING](COPYING)).
