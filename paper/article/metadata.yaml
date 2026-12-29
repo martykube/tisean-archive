@@ -1,0 +1,89 @@
+# ReScience C metadata (template: github.com/rescience/template)
+# TODO before submission: ORCID, contact email, affiliation (Marty to decide).
+
+title: "[Re] Practical implementation of nonlinear time series methods: The TISEAN package"
+
+authors:
+  - name: Marty Kube
+    orcid:
+    email: TODO
+    affiliations: 1,*
+
+affiliations:
+  - code:    1
+    name:    TODO (independent researcher?)
+    address: TODO
+
+keywords: nonlinear time series analysis, TISEAN, chaos, reproducibility, software preservation, Fortran 77
+
+code:
+  - url: https://github.com/martykube/tisean-archive
+  - doi:
+  - swh:
+
+data:
+  - url: https://physionet.org/content/santa-fe/1.0.0/
+  - doi: 10.13026/C20W2T
+
+replication:
+ - cite: "R. Hegger, H. Kantz and T. Schreiber, Practical implementation of nonlinear time series methods: The TISEAN package, Chaos 9, 413-435 (1999)"
+ - bib:  Hegger:1999
+ - url:  https://arxiv.org/abs/chao-dyn/9810005
+ - doi:  10.1063/1.166424
+
+abstract: "TISEAN, a package of programs for nonlinear time series analysis by Hegger,
+           Kantz and Schreiber, has been used in well over a thousand publications since
+           1998. We rebuilt five versions of it from their original sources with
+           compilers of their time (version 2.1 from 2000, as a 32-bit x87 build and as a
+           64-bit build; version 3.0.1 as built in 2007; the authors' last version of
+           2015; and the version maintained today) and reran the examples of the paper
+           that introduced the package. All six figures that can be rerun from the
+           distributed programs and available data reproduce: three on synthetic data,
+           three on a public physiological recording located with the help of the
+           companion book. Across 26 years the 64-bit
+           builds agree to the last printed digit wherever a program was not changed; the
+           32-bit build differs only through
+           extended-precision arithmetic. Along the way we found that a default changed
+           between versions (with today's default one figure does not come out), that a
+           bug made false_nearest ignore its delay option until 2009, and that the choice
+           between two programs with the same purpose decides whether a figure
+           reproduces. Ten figures rest on recordings that were never published and cannot be
+           rerun."
+
+bibliography: bibliography.bib
+
+type: Replication
+
+domain: Nonlinear dynamics
+
+language: Fortran 77, C
+
+review:
+  - url:
+
+contributors:
+  - name:
+    orcid:
+    role: editor
+  - name:
+    orcid:
+    role: reviewer
+  - name:
+    orcid:
+    role: reviewer
+
+dates:
+  - received:
+  - accepted:
+  - published:
+
+article:
+  - number:
+  - doi:
+  - url:
+
+journal:
+  - name:   "ReScience C"
+  - issn:   2430-3658
+  - volume:
+  - issue:
