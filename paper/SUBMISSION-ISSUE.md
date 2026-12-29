@@ -17,7 +17,7 @@ Title: **[Rp] Practical implementation of nonlinear time series methods: The TIS
 **Programming language:** Fortran 77, C (the original programs); POSIX shell and Python (scripts)
 **Suggested editor:** Konrad Hinsen, or Georgios Detorakis
 
-This is a reproduction: the paper's examples rerun with the authors' own programs, built from their original sources (versions 2.1 of 2000 to the maintained version of 2026) with compilers of the time, in containers. Six figures are reproduced and one in part, thirteen use recordings that were never published, and the report documents a changed default, a bug fixed in 2009, and a data segment located only through the companion book. The reproductions run network-off; `paper/repro/README` says how to rerun each figure.
+This is a reproduction: the paper's examples rerun with the authors' own programs, built from their original sources (versions 2.1 of 2000 to the maintained version of 2026) with compilers of the time, in containers. Six figures are reproduced, one in part and two panels of another, thirteen use recordings that were never published, and the report documents a changed default, a bug fixed in 2009, and a data segment located only through the companion book. The reproductions run network-off; `paper/repro/README.md` says how to rerun each figure.
 
 Notes for the editor:
 
@@ -31,10 +31,10 @@ Notes for the editor:
 ## Checklist before opening the issue (not part of the issue)
 
 - [ ] Contact the authors about the paper itself, and ask about the CO2 and NMR laser data (Figs. 4, 6, 7, 9-11, 13, 16, 18).
-- [ ] `paper/repro/README` with one command per figure and the expected numbers.
-- [ ] CI job that rebuilds the images and reruns the reproductions.
+- [x] `paper/repro/README.md` with one command per figure and the expected numbers.
+- [x] CI job that rebuilds the images and reruns the reproductions (job "paper"; passes locally, first CI run after push).
 - [x] Fig. 20 (annealed surrogates): partly reproduced.
-- [ ] Fig. 21 panel (b).
-- [ ] Explain the `upo_henon` difference between the authors' 2.1 executables and our i386 build.
+- [x] Fig. 21 panels (a), (b).
+- [x] Explain the `upo_henon` difference: upo's stability is ill-conditioned; g77 2.95 -O vs -O0 alone changes it.
 - [ ] Zenodo DOI for a tagged release of tisean-archive; put it in metadata.yaml (code doi).
 - [ ] Marty reads the whole article.

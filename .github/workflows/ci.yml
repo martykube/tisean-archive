@@ -213,3 +213,35 @@ jobs:
           grep -A1 FAIL "$RUNNER_TEMP/ours.log" > "$RUNNER_TEMP/o.fail" || true
           echo "cases where ours differs from the authors':"
           diff "$RUNNER_TEMP/a.fail" "$RUNNER_TEMP/o.fail" && echo "none: same passes, same failures" || echo "(listed above; 32-bit x87 and 64-bit SSE arithmetic can differ in the last digits)"
+
+  # The article in paper/: build the five images and rerun every reproduction
+  # (paper/repro/run_all.sh), then compare the summary lines with
+  # paper/repro/expected.txt. 64-bit builds must match exactly; i386
+  # differences only warn (x87 transcendentals can differ between CPUs).
+  paper:
+    name: Paper reproductions (all five builds)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build the images
+        run: paper/repro/build_images.sh
+
+      - name: Python for the plots
+        run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-matplotlib
+
+      - name: Rerun every figure, network off
+        shell: bash
+        run: paper/repro/run_all.sh "$RUNNER_TEMP/repro" 2>&1 | tee "$RUNNER_TEMP/repro.log"
+
+      - name: Compare with the expected results
+        run: paper/repro/check_expected.sh "$RUNNER_TEMP/repro.log"
+
+      - name: Keep the plots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-plots
+          path: ${{ runner.temp }}/repro/*.png

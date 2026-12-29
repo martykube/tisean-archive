@@ -51,7 +51,7 @@ Gaussian noise, all builds: current / 2007 / 2015 0.952 0.330 0.101 0.025 0.012;
 
 Settings not given in the paper: 1000 points, escape factor 10, delay 1, Theiler window 0.
 Escape factor 10 was the default until 3.0 (2.1 `-f` default 10.0; 3.0 default 2.0): with the
-3.0 default the figure does not come out (Hénon 0.93, 0.34, 0.29, ...). Sensitivity scan
+3.0 default the figure does not come out (clean Hénon 0.851, 0.317, 0.308, 0.273, 0.265: it never drops to zero). Sensitivity scan
 (current build):
 
 | Length | f | Hénon m = 1..3 | noisy m = 1..5 |
@@ -183,3 +183,14 @@ reproduced. The annealed surrogates differ between builds (same seeds).
 
 Finding: surrogates seeds SLATEC RAND with sqrt(-I); RAND uses only the seed's fractional part
 (R mod 1), so seeds 1, 4, 9, 16 ... all give the same surrogate (checked: identical files).
+
+## upo_henon: authors' 2.1 binary vs our i386 build (2026-12-29)
+
+Only difference in the CI comparison: upo -m2 -v0.05 -p1 -n300 on tests/data/henon.dat. Same
+orbit (0.6337943); stability 1.84747672 (authors' binary, all 64-bit builds) vs 0.673901141 (our
+i386, g77 2.95 -O). Rebuilt i386 with -ffloat-store: 0.673904836 (position now matches 64-bit
+exactly). With -O0: 1.8474766 (matches). On Fig. 8's i386 input the fixed point's stability is
+1.710 (-O) vs 1.346 (-O0), period 6 17.27/9.30 vs 18.13/9.01. stab() averages log growth over
+1000 renormalized single-precision steps through the kernel model: ill-conditioned, so any
+rounding difference (register allocation under -O) moves it. Recipe left at -O (configure
+default); documented in the article. Positions unaffected.

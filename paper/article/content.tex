@@ -28,8 +28,8 @@ repository from the authors' original source archive, whose SHA-256 checksum is 
 the Debian release and compilers of the time. The 64-bit 2.1 build and the 2007 build use
 Debian 4.0 (gcc 4.1, g77 3.4); the 32-bit 2.1 build uses Debian 2.2 (gcc and g77 2.95), as in
 2000. The authors' own executables, still on their website, check the rebuilds: their 32-bit
-2.1 programs give the same outputs as our 32-bit 2.1 build on every test case but one
-(\texttt{upo\_henon}, TODO: explain), and their 3.0 programs give the same outputs as our 2007
+2.1 programs give the same outputs as our 32-bit 2.1 build on every test case but one,
+the stability that \texttt{upo} prints (explained under Figure~8), and their 3.0 programs give the same outputs as our 2007
 build on every test case and carry the same compiler identification (gcc 4.1.2, Debian 4.1.1-21).
 These comparisons run in the repository's continuous integration.
 
@@ -78,7 +78,7 @@ The paper shows the fraction of false nearest neighbours\supercite{Kennel:1992} 
 embedding dimension for the Hénon map, the Hénon map with 10\% noise, and the Lorenz system,
 without settings. With 1000 points and escape factor 10 the Hénon curves come out as published
 (Table~\ref{tab:fnn}). Escape factor 10 was the program's default in 2.1; the default became 2
-in version 3.0, and with it the figure does not come out (Hénon: 0.93, 0.34, 0.29, \ldots).
+in version 3.0, and with it the figure does not come out (clean Hénon: 0.851, 0.317, 0.308, 0.273, 0.265, never reaching zero).
 
 \begin{table}[h]
 \centering\small
@@ -121,7 +121,14 @@ generates slightly different noisy data and finds the same four orbits.
 The stability \texttt{upo} prints is the growth of a perturbation through its own
 kernel-smoothed model of the dynamics. It is lower than the exact largest cycle multipliers
 (1.71 against 1.92 for the fixed point, 19.8 and 14.8 against 28.1 and 27.5 for the period-6
-orbits); the paper does not quote stabilities.
+orbits); the paper does not quote stabilities. It is also fragile: it averages the logarithmic
+growth over 1000 renormalized steps through the model, in single precision, and so amplifies
+rounding differences. The 64-bit builds agree because they all round the same way. In the
+32-bit build the optimization level alone changes it: on the package's test case our build
+prints 0.674 with \texttt{-O} and 1.847 without optimization, the value of the authors' own
+2.1 binary and of every 64-bit build; on the Figure~8 data the fixed point's stability is 1.71
+or 1.35. Orbit positions are not affected. The stability column of \texttt{upo} is a rough
+indication, not a result to compare between builds.
 
 \subsection*{Correlation dimension of the Hénon map}
 
@@ -225,8 +232,17 @@ oscillates about zero with some 33 samples between maxima, while the maxima in F
 between 2600 and 2850. The book says the NMR laser
 data came from the experimenters at ETH Zurich (Appendix B.2). Figure 21 uses
 \texttt{randomize\_generic\_exp\_random} with a cost function written for it; the package ships
-this as a template, not a program, so only panel (b), made with \texttt{surrogates}, can be
-rerun from what was distributed.
+this as a template, not a program, so only panels (a) and (b) can be rerun from what was
+distributed. They reproduce: 500 Hénon iterates, and a surrogate with the same spectrum and
+distribution that has lost the map's structure (the map's one-step residual has rms 0.97 in the
+surrogate, against 0 in the data; Fig.~\ref{fig:fig21}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig21_henon_surrogate.png}
+\caption{Figure 21, panels (a) and (b). Left: published. Right: current build.}
+\label{fig:fig21}
+\end{figure}
 
 \section*{Discussion}
 
@@ -235,7 +251,10 @@ as the software of today on every example that does not touch a bug. Three thing
 whether a figure came out, and none of them is in the paper: a default that changed between
 versions (Figure~2), the choice between two programs for the same method (Figure~12), and the
 location of a data segment, found only in a different publication (Figures 12, 17, 19). A bug
-fixed in 2009 silently changed the meaning of an option in every earlier version. For readers
+fixed in 2009 silently changed the meaning of an option in every earlier version. Two smaller
+traps came up as well: \texttt{surrogates} gives the same series for every seed that is a
+perfect square, and the stability \texttt{upo} prints depends on rounding enough that a
+compiler's optimization level changes it. For readers
 of the many papers that used TISEAN, the version matters, and the builds here make it
 possible to rerun a result with the version that produced it.
 
@@ -248,8 +267,11 @@ all builds agree exactly.
 
 \section*{Availability}
 
-Recipes, scripts, and this article: \url{https://github.com/martykube/tisean-archive}. The
-2007 and 2015 builds are released there as images; 2.1 must be built from the recipe.
+Recipes, scripts, and this article: \url{https://github.com/martykube/tisean-archive}.
+\texttt{paper/repro/README.md} gives the two commands that build the five images and rerun
+every figure (about five minutes on 16 cores), with the numbers to expect; continuous
+integration reruns them on every change and compares the results. The 2007 and 2015 builds are
+released there as images; 2.1 must be built from the recipe, which downloads it.
 
 \section*{Acknowledgements}
 

@@ -1,0 +1,64 @@
+# Summary lines of run_all.sh (2026-12-29, beelink, x86-64). check_expected.sh compares a new
+# log with these: 64-bit lines exactly, i386 lines as warnings.
+== Fig. 2, Henon
+current: f10 clean 0.668 0.000 0.000 0.000 0.000 | Gaussian 0.952 0.330 0.101 0.025 0.012 | f2 clean 0.851 0.317 0.308 0.273 0.265 
+tisean:2007: f10 clean 0.668 0.000 0.000 0.000 0.000 | Gaussian 0.952 0.330 0.101 0.025 0.012 | f2 clean 0.851 0.317 0.308 0.273 0.265 
+tisean:authors-2015: f10 clean 0.668 0.000 0.000 0.000 0.000 | Gaussian 0.952 0.330 0.101 0.025 0.012 | f2 clean 0.851 0.317 0.308 0.273 0.265 
+tisean:2.1: f10 clean 0.669 0.000 0.000 0.000 0.000 | Gaussian 0.952 0.330 0.099 0.024 0.012 | f2 clean 0.853 0.318 0.308 0.274 0.266 
+tisean:2.1-i386: f10 clean 0.673 0.000 0.000 0.000 0.000 | Gaussian 0.966 0.323 0.097 0.036 0.015 | f2 clean 0.873 0.312 0.308 0.267 0.280 
+== Fig. 2, Lorenz
+current: eb8e8cc11855 input; 0.982 0.063 0.000 0.000 0.000 
+tisean:2007: 3c88051f1ecb input; 0.982 0.063 0.000 0.000 0.000 
+tisean:authors-2015: eb8e8cc11855 input; 0.982 0.063 0.000 0.000 0.000 
+tisean:2.1: eb8e8cc11855 input; 0.982 0.063 0.000 0.000 0.000 
+tisean:2.1-i386: eb8e8cc11855 input; 0.982 0.063 0.000 0.000 0.000 
+== Fig. 8, upo
+current: 7b30bfb3001f input, 4 orbits
+tisean:2007: 7b30bfb3001f input, 4 orbits
+tisean:authors-2015: 7b30bfb3001f input, 4 orbits
+tisean:2.1: 7b30bfb3001f input, 4 orbits
+tisean:2.1-i386: cb1f476576db input, 4 orbits
+== Henon D2
+current: 9a618ac2c81a input; D2 = 1.199; c2 sums 2a4839692631
+tisean:2007: 5587e3c299ac input; D2 = 1.199; c2 sums e1d057e5e2ed
+tisean:authors-2015: 9a618ac2c81a input; D2 = 1.199; c2 sums e1d057e5e2ed
+tisean:2.1: 5587e3c299ac input; D2 = 1.199; c2 sums e1d057e5e2ed
+tisean:2.1-i386: 635a68d1bba5 input; D2 = 1.186; c2 sums 065d11fc8ea7
+== Fig. 12, lazy
+current: 7cd2e2e79560 9.03334394E-02 1.77935902E-02 2.55318242E-03 
+tisean:2007: f7d2653a3f16 0.0903334394 0.0177935902 0.00255318242 
+tisean:authors-2015: 7cd2e2e79560 9.03334394E-02 1.77935902E-02 2.55318242E-03 
+tisean:2.1: f7d2653a3f16 0.0903334394 0.0177935902 0.00255318242 
+tisean:2.1-i386: 0ff28a5b79c6 0.0903349221 0.0178105645 0.00257249526 
+== Fig. 14, ghkss
+current: 0b182419e78c input; noise.clean.1 noise.clean.10 noise.clean.2 noise.clean.3 noise.clean.4 noise.clean.5 noise.clean.6 noise.clean.7 noise.clean.8 noise.clean.9 
+tisean:2007: 0b182419e78c input; noise.clean.1 noise.clean.10 noise.clean.2 noise.clean.3 noise.clean.4 noise.clean.5 noise.clean.6 noise.clean.7 noise.clean.8 noise.clean.9 
+tisean:authors-2015: 0b182419e78c input; noise.clean.1 noise.clean.10 noise.clean.2 noise.clean.3 noise.clean.4 noise.clean.5 noise.clean.6 noise.clean.7 noise.clean.8 noise.clean.9 
+tisean:2.1: 0b182419e78c input; noise.clean.1 noise.clean.10 noise.clean.2 noise.clean.3 noise.clean.4 noise.clean.5 noise.clean.6 noise.clean.7 noise.clean.8 noise.clean.9 
+tisean:2.1-i386: b01fcb616775 input; noise.clean.1 noise.clean.10 noise.clean.2 noise.clean.3 noise.clean.4 noise.clean.5 noise.clean.6 noise.clean.7 noise.clean.8 noise.clean.9 
+== Fig. 17, lyap_k
+current: 29c7b56071d0 264 lines
+tisean:2007: 29c7b56071d0 264 lines
+tisean:authors-2015: 29c7b56071d0 264 lines
+tisean:2.1: 29c7b56071d0 264 lines
+tisean:2.1-i386: 29c7b56071d0 264 lines
+== Fig. 19, surrogates
+current: noise rms 0.1003; surrogate 8b5bacbdf416
+tisean:2007: noise rms 0.1003; surrogate 67bf8e1cdc7e
+tisean:authors-2015: noise rms 0.1003; surrogate 537e51f6f8d3
+tisean:2.1: noise rms 0.1003; surrogate 67bf8e1cdc7e
+tisean:2.1-i386: noise rms 0.1003; surrogate bf3d3dbd4884
+== Fig. 20, annealing
+current: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
+tisean:2007: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
+tisean:authors-2015: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
+tisean:2.1: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
+tisean:2.1-i386: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 0/19
+== Fig. 21 (a), (b)
+current: Hénon residual rms, data 0.0000, surrogate 0.9749
+tisean:2007: Hénon residual rms, data 0.0000, surrogate 0.9749
+tisean:authors-2015: Hénon residual rms, data 0.0000, surrogate 0.9749
+tisean:2.1: Hénon residual rms, data 0.0000, surrogate 0.9749
+tisean:2.1-i386: Hénon residual rms, data 0.0000, surrogate 0.9636
+== exact Henon orbits
+== plots

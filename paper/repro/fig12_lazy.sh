@@ -7,7 +7,7 @@
 # (Kantz & Schreiber, 2nd ed., Appendix B.5), divided by 10000 (the paper's axes; not stated).
 # From the caption: 3 iterations, first radius 0.4 units, embedding 7, delay 1 (lazy always
 # uses delay 1).
-#   fig12_nrlazy.sh SANTAFE_DIR OUTDIR BUILD...
+#   fig12_lazy.sh SANTAFE_DIR OUTDIR BUILD...
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 sf=$(cd "$1" && pwd); shift

@@ -23,5 +23,7 @@ for b in "$@"; do
         "$here/run.sh" "$b" false_nearest $M -d1 -f$f -o $s.f$f.fnn $s.dat > /dev/null 2>&1
       done
     done
+    fr() { awk '{printf "%.3f ", $2}' "$1"; }
+    echo "$b: f10 clean $(fr henon.f10.fnn)| Gaussian $(fr noisy.f10.fnn)| f2 clean $(fr henon.f2.fnn)"
   )
 done

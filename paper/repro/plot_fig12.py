@@ -1,5 +1,5 @@
 """Plot paper Fig. 12 next to the reproduction: delay plots of the breath data before and after
-nrlazy. python plot_fig12.py OUTDIR (from fig12_nrlazy.sh) BUILD_SUBDIR PNG"""
+nrlazy. python plot_fig12.py OUTDIR (from fig12_lazy.sh) BUILD_SUBDIR PNG"""
 import sys
 from pathlib import Path
 import numpy as np
