@@ -21,7 +21,7 @@ This is a reproduction: the paper's examples rerun with the authors' own program
 
 Notes for the editor:
 
-- This project came out of an attempt to recreate calculations from my 1993 PhD dissertation at the University of Virginia. The work reproduced here is not mine: I am not a collaborator of the original authors. I have contributed small fixes to the maintained version of TISEAN (University of Sydney); that version is one of the five builds compared.
+- This project came out of an attempt to recreate calculations from my 1993 PhD dissertation at the University of Virginia. The work reproduced here is not mine: I am not a collaborator of the original authors. I have contributed small fixes to the maintained version of TISEAN (University of Sydney, https://github.com/DynamicsAndNeuralSystems/tisean); that version is one of the five builds compared.
 - TISEAN 2.1 is not under an open licence, so it is not redistributed: the recipe downloads it from the authors' website and checks its checksum. Versions 3.0 and later are GPL.
 - I have been in contact with the original authors about the licence of the early versions.
 - The article was prepared with the help of an AI assistant (Claude, Anthropic), as stated in the acknowledgements; I checked the results and am responsible for them.
