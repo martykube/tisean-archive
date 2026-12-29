@@ -36,5 +36,5 @@ Notes for the editor:
 - [x] Fig. 20 (annealed surrogates): partly reproduced.
 - [x] Fig. 21 panels (a), (b).
 - [x] Explain the `upo_henon` difference: upo's stability is ill-conditioned; g77 2.95 -O vs -O0 alone changes it.
-- [ ] Zenodo DOI for a tagged release of tisean-archive; put it in metadata.yaml (code doi).
-- [ ] Marty reads the whole article.
+- [ ] (after acceptance) Zenodo DOI for a tagged release of tisean-archive, in metadata.yaml (code doi).
+- [x] Marty reads the whole article (2026-12-29: "it rocks").
