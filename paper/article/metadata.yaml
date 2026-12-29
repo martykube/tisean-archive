@@ -1,18 +1,17 @@
 # ReScience C metadata (template: github.com/rescience/template)
-# TODO before submission: ORCID, contact email, affiliation (Marty to decide).
 
 title: "[Re] Practical implementation of nonlinear time series methods: The TISEAN package"
 
 authors:
   - name: Marty Kube
-    orcid:
-    email: TODO
+    orcid: 0009-0009-1079-6608
+    email: marty@beavercreekconsulting.com
     affiliations: 1,*
 
 affiliations:
   - code:    1
-    name:    TODO (independent researcher?)
-    address: TODO
+    name:    Beaver Creek Consulting
+    address: Reston, Virginia, USA
 
 keywords: nonlinear time series analysis, TISEAN, chaos, reproducibility, software preservation, Fortran 77
 
