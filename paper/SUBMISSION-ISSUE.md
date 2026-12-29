@@ -1,7 +1,7 @@
-# Draft: ReScience C submission issue
+# ReScience C submission issue
 
-To be opened at https://github.com/rescience/submissions/issues/new?template=reproduction.md
-by Marty, once the checklist at the end is done. Not sent yet.
+Submitted 2026-12-29 as https://github.com/ReScience/submissions/issues/172 (Reproduction
+template). The text below is what was submitted.
 
 Title: **[Rp] Practical implementation of nonlinear time series methods: The TISEAN package**
 
