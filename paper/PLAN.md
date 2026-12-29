@@ -65,7 +65,7 @@ programs and our i386 rebuild: investigate.
 
 Reproduced: Figs. 2 (Hénon, Lorenz), 8, 12, 14, 17, 19, Hénon D2. Not rerunnable: 1, 3, 5, 6,
 9, 10, 13, 15, 16, 18 (unpublished recordings), 21 (needs a user-written cost function; panel
-b only). To do: 4, 7, 11, 20; Fig. 21b; upo_henon i386 difference; pin current; NH3 laser book
+b only). Not rerunnable either: 4, 7, 11 (CO2 laser; amplitude.dat is a different series). Current pinned to Sydney da452ca (docker/tisean-sydney). To do: 20; Fig. 21b; upo_henon i386 difference; NH3 laser book
 examples (need Santa Fe A full series + the book pages). Draft: article/ (ReScience template).
 
 ## Steps
