@@ -198,18 +198,32 @@ def main():
     ap.add_argument("cases", nargs="*", help="run only cases whose name starts with these")
     ap.add_argument("--bindir", help="directory holding the TISEAN programs")
     ap.add_argument("--update", action="store_true", help="rewrite the reference outputs")
+    ap.add_argument("--skip-missing", action="store_true",
+                    help="skip a case whose program is not in --bindir, when there is nothing "
+                         "to compare it with (with --update, or no reference output); for "
+                         "older versions that lack some programs")
     args = ap.parse_args()
 
     dirs = find_binaries(args.bindir)
     names = [n for n in CASES if not args.cases or any(n.startswith(c) for c in args.cases)]
-    failed = []
+    failed, skipped = [], []
     for name in names:
         want_status, rtol = CASES[name][1], CASES[name][3]
-        status, outputs = run_case(name, dirs)
+        ref = EXPECTED / name
+        try:
+            status, outputs = run_case(name, dirs)
+        except FileNotFoundError as e:
+            if args.skip_missing and (args.update or not ref.is_dir()):
+                print(f"skip {name}")
+                print(f"       {e}")
+                skipped.append(name)
+                continue
+            if not args.skip_missing:
+                raise
+            status, outputs = f"missing ({e})", {}
         problems = []
         if status != want_status:
             problems.append(f"exit status {status}, expected {want_status}")
-        ref = EXPECTED / name
         if args.update and not problems:
             shutil.rmtree(ref, ignore_errors=True)
             ref.mkdir(parents=True)
@@ -228,8 +242,10 @@ def main():
             print(f"       {p}")
         if problems:
             failed.append(name)
-    print(f"\n{len(names) - len(failed)} of {len(names)} cases passed")
-    return 1 if failed else 0
+    ran = len(names) - len(skipped)
+    tail = f", {len(skipped)} skipped (program missing)" if skipped else ""
+    print(f"\n{ran - len(failed)} of {ran} cases passed{tail}")
+    return 1 if failed or not ran else 0
 
 
 if __name__ == "__main__":

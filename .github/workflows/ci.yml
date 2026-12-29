@@ -205,8 +205,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tt" && cp -r tests "$RUNNER_TEMP/tt/" && rm -rf "$RUNNER_TEMP/tt/tests/expected" && mkdir "$RUNNER_TEMP/tt/tests/expected"
           # record the authors' outputs as the reference, then compare ours
           docker run --rm --network none -v "$RUNNER_TEMP":/w -w /w python:3.12-slim sh -c '
-            python3 tt/tests/run_tests.py --bindir /w/authors/bin-linux --update > authors.log 2>&1
-            python3 tt/tests/run_tests.py --bindir /w/ours > ours.log 2>&1
+            python3 tt/tests/run_tests.py --skip-missing --bindir /w/authors/bin-linux --update > authors.log 2>&1
+            python3 tt/tests/run_tests.py --skip-missing --bindir /w/ours > ours.log 2>&1
             true'
           echo "authors: $(tail -1 "$RUNNER_TEMP/authors.log")"; echo "ours vs authors: $(tail -1 "$RUNNER_TEMP/ours.log")"
           grep -A1 FAIL "$RUNNER_TEMP/authors.log" > "$RUNNER_TEMP/a.fail" || true
