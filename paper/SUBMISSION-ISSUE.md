@@ -9,8 +9,8 @@ Title: **[Rp] Practical implementation of nonlinear time series methods: The TIS
 
 **Original article:** R. Hegger, H. Kantz and T. Schreiber, "Practical implementation of nonlinear time series methods: The TISEAN package", Chaos 9, 413-435 (1999), https://doi.org/10.1063/1.166424
 
-**PDF URL:** https://github.com/martykube/tisean-archive/blob/main/paper/article/article.pdf
-**Metadata URL:** https://github.com/martykube/tisean-archive/blob/main/paper/article/metadata.yaml
+**PDF URL:** https://github.com/martykube/tisean-archive/blob/49737b8faedd/paper/article/article.pdf (as submitted; latest version: https://github.com/martykube/tisean-archive/blob/main/paper/article/article.pdf)
+**Metadata URL:** https://github.com/martykube/tisean-archive/blob/49737b8faedd/paper/article/metadata.yaml
 **Code URL:** https://github.com/martykube/tisean-archive (reproduction scripts in `paper/repro`, builds in `docker/`)
 
 **Scientific domain:** Nonlinear dynamics, time series analysis
