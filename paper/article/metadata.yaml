@@ -36,10 +36,10 @@ abstract: "TISEAN, a package of programs for nonlinear time series analysis by H
            compilers of their time (version 2.1 from 2000, as a 32-bit x87 build and as a
            64-bit build; version 3.0.1 as built in 2007; the authors' last version of
            2015; and the version maintained today) and reran the examples of the paper
-           that introduced the package. All six figures that can be rerun from the
-           distributed programs and available data reproduce: three on synthetic data,
-           three on a public physiological recording located with the help of the
-           companion book. Across 26 years the 64-bit
+           that introduced the package. Of the seven figures that can be rerun from the
+           distributed programs and available data, six reproduce (three on synthetic
+           data, three on a public physiological recording located with the help of the
+           companion book) and one in part. Across 26 years the 64-bit
            builds agree to the last printed digit wherever a program was not changed; the
            32-bit build differs only through
            extended-precision arithmetic. Along the way we found that a default changed

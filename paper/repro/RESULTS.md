@@ -149,3 +149,37 @@ fscale for exp/log) are only specified to about 1 ulp and can differ between pro
 generations. A software emulator (QEMU) would not be more faithful: it approximates x87 with
 its own software routines. Faithful-to-the-bit for the transcendentals would need period
 hardware. Run here on an Intel i7-12650H.
+
+## Pinning "current" (2026-12-29)
+
+docker/tisean-sydney: maintained version at Sydney commit da452ca, gcc/gfortran 14 (Debian trixie,
+base image digest and snapshot.debian.org archive pinned), all 80 programs static (readelf
+check). run.sh "current" = tisean:sydney-da452ca. Against the earlier local build (fork main of
+2026-12-17, host gcc): every reproduction byte-identical (Figs 2, 8, 12, 14, 17, D2) except
+surrogates (Fig 19): a different shuffle, same rms 0.1003.
+
+## Figs 4, 7, 11: not rerunnable
+
+All three use the CO2 laser of ref. [35] (maxima 2600-2850, ~50 samples between maxima).
+docs/tutorial/amplitude.dat is a different series (range -14.6..17.3, mean 0.15, median 33
+samples between maxima).
+
+## Fig 20: annealed surrogates (fig20_annealing.sh, fig20_data.py, plot_fig20.py)
+
+Input: x_n = 0.7 x_{n-1} + eta_n, s = x^3, 2000 samples, artefact = 80 at samples 200-220
+(level read from the figure; not given). Same file for all builds (stdlib Python, seed 1999).
+Statistic: predict -m3 -d1 -v0.25 -s1 (not given in the paper). Data error 10.3039894 in all
+builds. Annealing (-D25 -X exclude.dat -C1e-5) reaches cost ~7e-6 in seconds.
+
+| build | Fourier, 19 | annealed, 19 | Fourier, 99 | annealed, 99 |
+|---|---|---|---|---|
+| current, 2007, 2015, 2.1 | 0/19 below data | 2/19 | 0/99 (p 0.01) | 9/99 (p 0.10) |
+| 2.1 i386 | 0/19 | 0/19 | 0/99 (p 0.01) | 4/99 (p 0.05) |
+
+(99-surrogate runs: current, 2007, i386.) Fourier surrogate errors 12.3-13.0 vs data 10.30:
+the spurious rejection reproduces decisively. Annealed errors 10.07-11.8: most of the effect
+goes, but the data sit in the low tail (p 0.05-0.10), so "a correct test" is partly
+reproduced. The annealed surrogates differ between builds (same seeds).
+
+Finding: surrogates seeds SLATEC RAND with sqrt(-I); RAND uses only the seed's fractional part
+(R mod 1), so seeds 1, 4, 9, 16 ... all give the same surrogate (checked: identical files).

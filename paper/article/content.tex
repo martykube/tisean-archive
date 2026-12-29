@@ -184,6 +184,38 @@ and added back to the noise-reduced data, gives a delay plot ``similar but still
 different'' from the original, with the same clusters as the published panel
 (Fig.~\ref{fig:breath}).
 
+\subsection*{Figure 20: surrogates for data with an artefact}
+
+The paper's example for constrained randomization is a linear Gaussian process
+$x_n = 0.7x_{n-1} + \eta_n$, measured as $s_n = x_n^3$, with an artefact at samples 200--220.
+Fourier-based surrogates spread the artefact over the whole series, so a test against them
+wrongly rejects the linear null hypothesis; annealed surrogates
+(\texttt{randomize\_auto\_exp\_random}) that keep the artefact fixed and match the distribution
+and the autocorrelation at lags 1 to 25 should not. The paper gives neither the artefact's
+level (we read 80 from the figure) nor the test's settings. We used the one-step error of
+locally constant prediction (\texttt{predict}, embedding 3, delay 1, radius 0.25 standard
+deviations) and generated the input once, so all builds analyse the same file.
+
+The surrogates look as published (Fig.~\ref{fig:anneal}). The spurious rejection reproduces
+decisively: in every build the data (error 10.30) are more predictable than all 99 Fourier
+surrogates (12.3 to 13.0; $p = 0.01$). Against annealed surrogates most of the difference
+goes, but not all of it: 9 of 99 are as predictable as the data in the 64-bit builds
+($p = 0.10$), 4 of 99 in the i386 build ($p = 0.05$). The paper's ``correct test'' is
+therefore reproduced in direction, with the data at the edge of the surrogate distribution
+under our choices.
+
+One more thing changes results without warning: \texttt{surrogates} seeds its random number
+generator with the square root of the seed option, and the generator (SLATEC's RAND) keeps
+only the fractional part, so the seeds 1, 4, 9, 16, \ldots all give the same surrogate.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig20_annealed_surrogates.png}
+\caption{Figure 20. Left: published. Right: the data, a Fourier surrogate, and an annealed
+surrogate with the artefact excluded from the permutations (current build).}
+\label{fig:anneal}
+\end{figure}
+
 \subsection*{What cannot be rerun}
 
 Figures 1, 3 and 15 (magneto-cardiogram), 5 (vibrating string), 4, 6, 7, 9, 10, 11 and 16 (CO$_2$
@@ -194,12 +226,11 @@ between 2600 and 2850. The book says the NMR laser
 data came from the experimenters at ETH Zurich (Appendix B.2). Figure 21 uses
 \texttt{randomize\_generic\_exp\_random} with a cost function written for it; the package ships
 this as a template, not a program, so only panel (b), made with \texttt{surrogates}, can be
-rerun from what was distributed. Figure 20 (annealed surrogates of a series with an
-artefact): TODO.
+rerun from what was distributed.
 
 \section*{Discussion}
 
-Everything that could be rerun was reproduced, and the software of 2000 gives the same numbers
+Everything that could be rerun was reproduced, Figure 20 only in part, and the software of 2000 gives the same numbers
 as the software of today on every example that does not touch a bug. Three things decided
 whether a figure came out, and none of them is in the paper: a default that changed between
 versions (Figure~2), the choice between two programs for the same method (Figure~12), and the

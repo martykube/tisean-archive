@@ -17,11 +17,11 @@ Title: **[Rp] Practical implementation of nonlinear time series methods: The TIS
 **Programming language:** Fortran 77, C (the original programs); POSIX shell and Python (scripts)
 **Suggested editor:** Konrad Hinsen, or Georgios Detorakis
 
-This is a reproduction: the paper's examples rerun with the authors' own programs, built from their original sources (versions 2.1 of 2000 to the maintained version of 2026) with compilers of the time, in containers. Six figures are reproduced, thirteen use recordings that were never published, and the report documents a changed default, a bug fixed in 2009, and a data segment located only through the companion book. The reproductions run network-off; `paper/repro/README` says how to rerun each figure.
+This is a reproduction: the paper's examples rerun with the authors' own programs, built from their original sources (versions 2.1 of 2000 to the maintained version of 2026) with compilers of the time, in containers. Six figures are reproduced and one in part, thirteen use recordings that were never published, and the report documents a changed default, a bug fixed in 2009, and a data segment located only through the companion book. The reproductions run network-off; `paper/repro/README` says how to rerun each figure.
 
 Notes for the editor:
 
-- I am not a collaborator of the original authors. I have contributed small fixes to the maintained version of TISEAN (University of Sydney); that version is one of the five builds compared.
+- This project came out of an attempt to recreate calculations from my 1993 PhD dissertation at the University of Virginia. The work reproduced here is not mine: I am not a collaborator of the original authors. I have contributed small fixes to the maintained version of TISEAN (University of Sydney); that version is one of the five builds compared.
 - TISEAN 2.1 is not under an open licence, so it is not redistributed: the recipe downloads it from the authors' website and checks its checksum. Versions 3.0 and later are GPL.
 - I have been in contact with the original authors about the licence of the early versions.
 - The article was prepared with the help of an AI assistant (Claude, Anthropic), as stated in the acknowledgements; I checked the results and am responsible for them.
@@ -33,7 +33,8 @@ Notes for the editor:
 - [ ] Contact the authors about the paper itself, and ask about the CO2 and NMR laser data (Figs. 4, 6, 7, 9-11, 13, 16, 18).
 - [ ] `paper/repro/README` with one command per figure and the expected numbers.
 - [ ] CI job that rebuilds the images and reruns the reproductions.
-- [ ] Fig. 20 (annealed surrogates), and Fig. 21 panel (b).
+- [x] Fig. 20 (annealed surrogates): partly reproduced.
+- [ ] Fig. 21 panel (b).
 - [ ] Explain the `upo_henon` difference between the authors' 2.1 executables and our i386 build.
 - [ ] Zenodo DOI for a tagged release of tisean-archive; put it in metadata.yaml (code doi).
 - [ ] Marty reads the whole article.
