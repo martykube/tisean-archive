@@ -1,0 +1,27 @@
+# still-runs manifest: tells the still-runs journal bots where things are.
+# Used only as a demonstration there (https://github.com/still-runs/still-runs);
+# this reproduction is submitted to ReScience C.
+still-runs: 1
+
+original:
+  doi: 10.1063/1.166424
+  title: "Practical implementation of nonlinear time series methods: The TISEAN package"
+  year: 1999
+
+reproduce:
+  run: paper/repro/run_all.sh          # run_all.sh OUTDIR [SANTAFE_DIR]
+  expected: paper/repro/expected.txt
+  check: paper/repro/check_expected.sh # check_expected.sh LOG
+  workflow: .github/workflows/ci.yml
+  job: paper                           # optional: the job that reruns the paper
+  minutes: 30                          # rough wall time on a GitHub runner
+
+article:
+  source: paper/article
+  pdf: paper/article/article.pdf
+
+ai:
+  use: code+prose
+  statement: >
+    Prepared with an AI assistant (Claude, Anthropic), as stated in the
+    acknowledgements. The author checked the results and is responsible for them.
