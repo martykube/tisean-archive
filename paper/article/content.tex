@@ -16,7 +16,7 @@ Sydney\supercite{TISEANcurrent}, which has fixed bugs that change some results. 
 who wants to check a result published in 2001 needs the TISEAN of 2001, built the way it was
 built then.
 
-We rebuilt the released versions from their original sources, with compilers of their time, in
+We rebuilt the released versions from their original sources, with compilers from their era, in
 containers anyone can rebuild, and used them to rerun the examples of the paper that introduced
 the package\supercite{Hegger:1999}. This report gives, figure by figure, what reproduces, what
 differs and why, and what cannot be rerun.
@@ -26,8 +26,9 @@ differs and why, and what cannot be rerun.
 Five builds were used (Table~\ref{tab:builds}). Each is built by a Dockerfile in the
 repository from the authors' original source archive, whose SHA-256 checksum is verified, with
 the Debian release and compilers of the time. The 64-bit 2.1 build and the 2007 build use
-Debian 4.0 (gcc 4.1, g77 3.4); the 32-bit 2.1 build uses Debian 2.2 (gcc and g77 2.95), as in
-2000. The authors' own executables, still on their website, check the rebuilds: their 32-bit
+Debian 4.0 (gcc 4.1, g77 3.4), so 2.1 there is compiled about six years after its release;
+the 32-bit 2.1 build uses Debian 2.2 (gcc and g77 2.95), as in 2000. All 64-bit builds are
+x86-64, and the expected results come from one x86-64 machine. The authors' own executables, still on their website, check the rebuilds: their 32-bit
 2.1 programs give the same outputs as our 32-bit 2.1 build on every test case but one,
 the stability that \texttt{upo} prints (explained under Figure~8), and their 3.0 programs give the same outputs as our 2007
 build on every test case and carry the same compiler identification (gcc 4.1.2, Debian 4.1.1-21).
@@ -183,8 +184,7 @@ Right: Figure 19; bottom, the noise-reduced data plus a surrogate of the removed
 linear increase, the paper's example of a negative result. With embedding 2 to 5 and initial
 radii 0.04 to 0.07 (not stated in the paper), \texttt{lyap\_k} gives curves that rise and
 saturate between $-0.6$ and $-0.9$ by $t = 10$~s, as published, and the same conclusion; our
-curves start lower at $t = 0$ (about $-4$ against $-3.3$). All five builds agree bit for bit:
-with recorded data as input, nothing depends on the arithmetic.
+curves start lower at $t = 0$ (about $-4$ against $-3.3$). All five builds agree bit for bit.
 
 \paragraph{Figure 19.} The noise removed by \texttt{lazy}, randomized by \texttt{surrogates}
 and added back to the noise-reduced data, gives a delay plot ``similar but still significantly
@@ -205,11 +205,13 @@ deviations) and generated the input once, so all builds analyse the same file.
 
 The surrogates look as published (Fig.~\ref{fig:anneal}). The spurious rejection reproduces
 decisively: in every build the data (error 10.30) are more predictable than all 99 Fourier
-surrogates (12.3 to 13.0; $p = 0.01$). Against annealed surrogates most of the difference
+surrogates (11.9 to 13.5; $p = 0.01$). Against annealed surrogates most of the difference
 goes, but not all of it: 9 of 99 are as predictable as the data in the 64-bit builds
-($p = 0.10$), 4 of 99 in the i386 build ($p = 0.05$). The paper's ``correct test'' is
-therefore reproduced in direction, with the data at the edge of the surrogate distribution
-under our choices.
+($p = 0.10$), 4 of 99 in the i386 build ($p = 0.05$). With 64-bit arithmetic the paper's
+``correct test'' does not reject, as published. In the i386 build, the closest to the authors'
+machines, it rejects at the 5\% level, which is the wrong rejection the method is meant to
+avoid. The outcome of the correct test therefore depends on the build and on settings the paper
+does not give, and the data sit at the edge of the surrogate distribution.
 
 One more thing changes results without warning: \texttt{surrogates} seeds its random number
 generator with the square root of the seed option, and the generator (SLATEC's RAND) keeps
@@ -246,11 +248,14 @@ surrogate, against 0 in the data; Fig.~\ref{fig:fig21}).
 
 \section*{Discussion}
 
-Everything that could be rerun was reproduced, Figure 20 only in part, and the software of 2000 gives the same numbers
-as the software of today on every example that does not touch a bug. Three things decided
-whether a figure came out, and none of them is in the paper: a default that changed between
-versions (Figure~2), the choice between two programs for the same method (Figure~12), and the
-location of a data segment, found only in a different publication (Figures 12, 17, 19). A bug
+Everything that could be rerun was reproduced, Figure 20 only in part. On every example that
+does not touch a bug, the software of 2000 gives the same figures as the software of today,
+though not always the same printed numbers: 2.1 and 3.0.1 differ in the third decimal of
+Figure~2 (Table~2), and we have not traced why. Three things decided whether a figure came
+out. Two are not in the paper: a default that changed between versions (Figure~2), and the
+location of a data segment, found only in a different publication (Figures 12, 17, 19). The
+third is in it but easy to miss: the paper names \texttt{lazy} for Figure~12, and
+\texttt{nrlazy}, another program for the same method, does not give the figure. A bug
 fixed in 2009 silently changed the meaning of an option in every earlier version. Two smaller
 traps came up as well: \texttt{surrogates} gives the same series for every seed that is a
 perfect square, and the stability \texttt{upo} prints depends on rounding enough that a
@@ -263,13 +268,17 @@ the 64-bit builds compiled
 between 2007 and 2026 agree to the last printed digit. The 32-bit build, which uses the 80-bit
 x87 unit as the authors' machines did, generates slightly different synthetic data, since the
 Hénon map amplifies differences in the last bit, but gives the same figures. On recorded data
-all builds agree exactly.
+the builds agree less completely than we expected: \texttt{lyap\_k} (Figure~17) agrees bit for
+bit in all five, but the i386 radii of \texttt{lazy} (Figure~12) differ from the 64-bit ones in
+the fourth digit, and the surrogates of Figure~19 differ between builds, including between
+64-bit ones. The i386 build also differs from the others in its compiler, not only its
+arithmetic, and we have not separated the two effects.
 
 \section*{Availability}
 
 Recipes, scripts, and this article: \url{https://github.com/martykube/tisean-archive}.
 \texttt{paper/repro/README.md} gives the two commands that build the five images and rerun
-every figure (about five minutes on 16 cores), with the numbers to expect; continuous
+every figure (about fifteen minutes on 16 cores), with the numbers to expect; continuous
 integration reruns them on every change and compares the results. The 2007 and 2015 builds are
 released there as images; 2.1 must be built from the recipe, which downloads it.
 

@@ -49,11 +49,11 @@ tisean:authors-2015: noise rms 0.1003; surrogate 537e51f6f8d3
 tisean:2.1: noise rms 0.1003; surrogate 67bf8e1cdc7e
 tisean:2.1-i386: noise rms 0.1003; surrogate bf3d3dbd4884
 == Fig. 20, annealing
-current: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
-tisean:2007: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
-tisean:authors-2015: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
-tisean:2.1: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 2/19
-tisean:2.1-i386: data error 10.3039894; surrogates with error <= data: Fourier 0/19, annealed 0/19
+current: data error 10.3039894; surrogates with error <= data: Fourier 0/99, annealed 9/99
+tisean:2007: data error 10.3039894; surrogates with error <= data: Fourier 0/99, annealed 9/99
+tisean:authors-2015: data error 10.3039894; surrogates with error <= data: Fourier 0/99, annealed 9/99
+tisean:2.1: data error 10.3039894; surrogates with error <= data: Fourier 0/99, annealed 9/99
+tisean:2.1-i386: data error 10.3039894; surrogates with error <= data: Fourier 0/99, annealed 4/99
 == Fig. 21 (a), (b)
 current: Hénon residual rms, data 0.0000, surrogate 0.9749
 tisean:2007: Hénon residual rms, data 0.0000, surrogate 0.9749

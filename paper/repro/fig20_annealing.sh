@@ -3,17 +3,17 @@
 # 200-220) is wrongly rejected as linear when tested against Fourier-based surrogates, but not
 # against annealed surrogates that keep the artefact fixed (randomize_auto_exp_random -X).
 # Paper: same distribution and autocorrelation lags 1..25; "rejected at the 95% level of
-# significance using nonlinear prediction errors". Not given: the test's settings. Used: 19
-# surrogates of each kind (the smallest one-sided 95% rank test), statistic = one-step error of
-# predict (locally constant, m 3, delay 1, radius 0.25 standard deviations); reject if the data
-# have a smaller error than all 19 surrogates. Annealing stops at cost 1e-5 (-C), run in
-# parallel. Seeds: the first 19 non-squares. surrogates seeds SLATEC's RAND with sqrt(-I), and
+# significance using nonlinear prediction errors". Not given: the test's settings. Used: 99
+# surrogates of each kind (p resolved to 0.01; the article reports these), statistic = one-step error of
+# predict (locally constant, m 3, delay 1, radius 0.25 standard deviations); p = (k + 1) / 100,
+# where k surrogates have an error at most the data's. Annealing stops at cost 1e-5 (-C), run in
+# parallel. Seeds: the first 99 non-squares. surrogates seeds SLATEC's RAND with sqrt(-I), and
 # RAND keeps only the fractional part, so every perfect square (1, 4, 9, ...) gives the same
 # surrogate.
 #   fig20_annealing.sh OUTDIR BUILD...
 set -e
-# NSURR surrogates of each kind (default 19); seeds are the first NSURR non-squares.
-n=${NSURR:-19}
+# NSURR surrogates of each kind (default 99; NSURR=19 for a quick run); seeds are the first NSURR non-squares.
+n=${NSURR:-99}
 seeds=$(awk -v n="$n" 'BEGIN { for (i = 2; c < n; i++) { r = int(sqrt(i) + 0.5); if (r * r != i) { printf "%d ", i; c++ } } }')
 here=$(cd "$(dirname "$0")" && pwd)
 out=$1; shift

@@ -59,7 +59,7 @@ the programs print numbers in a different format (`0.09` against `9.0E-02`); the
 | `fig17_lyapk.sh` | Fig. 17, lyap_k on breath data | identical output in all five builds, hash 29c7b56071d0, 264 lines |
 | `fig19_surrogates.sh` | Fig. 19 | noise rms 0.1003 in all builds; the surrogate itself differs between compiler generations |
 | `fig21_surrogates.sh` | Fig. 21 (a), (b) | Hénon one-step residual rms: data 0.0000, surrogate 0.9749 (i386 0.9636). Panels (c)-(f) need a user-written cost function |
-| `fig20_annealing.sh` | Fig. 20 | data error 10.3039894; surrogates at least as predictable as the data: Fourier 0/19, annealed 2/19 (64-bit), 0/19 (i386). With `NSURR=99`: Fourier 0/99; annealed 9/99 (64-bit), 4/99 (i386) |
+| `fig20_annealing.sh` | Fig. 20 | data error 10.3039894; surrogates at least as predictable as the data: Fourier 0/99; annealed 9/99 (64-bit), 4/99 (i386). The slowest step (about 10 minutes on 16 cores); `NSURR=19` for a quick run: Fourier 0/19, annealed 2/19 (64-bit), 0/19 (i386) |
 
 The plots (`fig12.png`, `fig14.png`, `fig17.png`, `fig19.png`, `fig20.png`, `fig21.png`) put the published
 figure (from `docs/chaospaper`) next to the reproduction; the article's copies are in
